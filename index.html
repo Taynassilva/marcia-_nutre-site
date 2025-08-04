@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Márcia Nutricionista</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header>
+    <h1>Márcia Nutricionista</h1>
+    <p>Rua sem nome, 00 - Lorena/SP | (12) 99999-9999 | marcianutri@nutricao.com.br</p>
+  </header>
+
+  <main>
+    <section id="apresentacao">
+      <h2>Bem-vinda(o)!</h2>
+      <p>
+        Sou a nutricionista Márcia, especializada em saúde, bem-estar e qualidade de vida.
+        Com uma abordagem humanizada e personalizada, ajudo meus pacientes a alcançarem seus objetivos por meio de uma alimentação equilibrada.
+      </p>
+      <button onclick="rolarParaFormulario()">Cadastrar Paciente</button>
+    </section>
+
+    <section id="formulario">
+      <h2>Cadastro de Paciente</h2>
+      <form id="pacienteForm">
+        <input type="text" id="nome" placeholder="Nome completo *" required />
+        <input type="number" id="peso" placeholder="Peso (kg) *" step="0.1" required />
+        <input type="number" id="altura" placeholder="Altura (m) *" step="0.01" required />
+        <input type="number" id="idade" placeholder="Idade *" required />
+        <input type="tel" id="telefone" placeholder="Telefone" />
+        <input type="email" id="email" placeholder="Email" />
+        <input type="text" id="endereco" placeholder="Endereço" />
+        <button type="submit">Calcular IMC e Salvar</button>
+      </form>
+    </section>
+
+    <section id="resultado" class="hidden">
+      <h3>Resultado do IMC</h3>
+      <p id="valorIMC"></p>
+      <p id="classificacaoIMC"></p>
+      <button onclick="voltar()">Voltar ao cadastro</button>
+    </section>
+
+    <section id="listaPacientes">
+      <button id="toggleTabela">📋 Mostrar Lista de Pacientes</button>
+      <div id="tabelaContainer" class="hidden">
+        <h2>Pacientes Cadastrados</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Idade</th>
+              <th>IMC</th>
+              <th>Classificação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaPacientes"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
